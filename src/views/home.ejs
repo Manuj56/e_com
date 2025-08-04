@@ -1,0 +1,60 @@
+<!-- first page -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Home</title>
+    <link rel="stylesheet" href="/home.css" />
+  </head>
+  <body>
+    <nav>
+  <div class="brand">E Commerce</div>
+  <div class="nav-links">
+    <a href="/products/add">➕ Add Product</a>
+    <% if(user){ %>
+      <a href="/users/logout">Logout</a>
+    <% } else { %>
+      <a href="/users/login">Login</a>
+    <% } %>
+  </div>
+</nav>
+
+
+    <div class="filter">
+      <form action="/" method="get">
+        <select name="category">
+          <option value="">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="fashion">Fashion</option>
+          <option value="books">Books</option>
+          <option value="furniture">Furniture</option>
+        </select>
+        <button type="submit">Filter</button>
+      </form>
+    </div>
+
+    <div class="container">
+      <% products.forEach(product => { %>
+        <div class="card">
+          <div class="top">
+            <img src="<%= product.image %>" alt="Product Image" />
+          </div>
+          <div class="bottom">
+            <h2><%= product.name %></h2>
+            <p><strong>Brand:</strong> <%= product.brand %></p>
+            <p><strong>Price:</strong> ₹<%= product.price %></p>
+            <p><%= product.description.substring(0, 60) %>...</p>
+
+            <div class="actions">
+              <a href="/products/detail/<%= product._id %>">🔍 View</a>
+              <% if(user && user.email === product.sellerEmail){ %>
+                <a href="/products/edit/<%= product._id %>">✏️ Edit</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </body>
+</html>
